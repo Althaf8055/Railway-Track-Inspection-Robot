@@ -235,6 +235,47 @@
   /* ── LANE SECTION ── */
   .lane-section { margin-bottom: 32px; }
 
+  /* ── DUAL-COLUMN LAYOUT (wide screens) ── */
+  .lanes-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 0;
+  }
+
+  .lane-col {
+    min-width: 0;
+    padding: 0 14px;
+  }
+
+  .lane-col:first-child {
+    padding-left: 0;
+    border-right: 1px solid var(--border);
+    padding-right: 20px;
+  }
+
+  .lane-col:last-child {
+    padding-right: 0;
+    padding-left: 20px;
+  }
+
+  /* On narrow screens, stack vertically (same as before) */
+  @media (max-width: 900px) {
+    .lanes-split {
+      grid-template-columns: 1fr;
+    }
+    .lane-col:first-child {
+      border-right: none;
+      padding-right: 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .lane-col:last-child {
+      padding-left: 0;
+    }
+  }
+
   .lane-header {
     display: flex;
     align-items: center;
@@ -588,6 +629,147 @@
   #btn-stop.active  { background: var(--major); color: #fff; }
   #btn-stop:disabled, #btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
 
+  /* ── PWM SPEED CONTROL ── */
+  .pwm-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+  .pwm-group label {
+    font-size: 0.68rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .pwm-group input[type=number] {
+    width: 56px;
+    padding: 3px 6px;
+    font-size: 0.78rem;
+    font-family: var(--mono);
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--text);
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+  .pwm-group input[type=number]::-webkit-inner-spin-button,
+  .pwm-group input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .pwm-group input[type=number]:focus { border-color: var(--safe); }
+  .pwm-group input[type=number].invalid { border-color: var(--major); }
+  .btn-pwm-set {
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-family: var(--font);
+    font-weight: 600;
+    background: transparent;
+    color: var(--safe);
+    border: 1px solid var(--safe);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .btn-pwm-set:hover { background: var(--safe); color: #000; }
+  .btn-pwm-set:disabled { opacity: 0.5; cursor: not-allowed; }
+  .pwm-val-display {
+    font-size: 0.68rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── REVERSE GROUP (amber) — reverse speed + back delay ── */
+  .rev-cluster {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .rev-cluster-label {
+    font-size: 0.6rem;
+    font-family: var(--mono);
+    color: var(--minor);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 2px 0;
+    opacity: 0.8;
+    user-select: none;
+  }
+  .rev-cluster .pwm-group {
+    border-color: rgba(245,158,11,0.25);
+    background: rgba(245,158,11,0.05);
+  }
+  .rev-cluster .pwm-group label { color: var(--minor); opacity: 0.85; }
+  .rev-cluster .pwm-group input[type=number]:focus { border-color: var(--minor); }
+  .rev-cluster .btn-pwm-set {
+    color: var(--minor);
+    border-color: var(--minor);
+  }
+  .rev-cluster .btn-pwm-set:hover { background: var(--minor); color: #000; }
+
+  /* ── FORWARD GROUP (violet) — forward speed + forward delay ── */
+  .fwd-cluster {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(168,85,247,0.07);
+    border: 1px solid rgba(168,85,247,0.35);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .fwd-cluster-label {
+    font-size: 0.6rem;
+    font-family: var(--mono);
+    color: var(--right);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 2px 0;
+    opacity: 0.8;
+    user-select: none;
+  }
+  .fwd-cluster .pwm-group {
+    border-color: rgba(168,85,247,0.25);
+    background: rgba(168,85,247,0.05);
+  }
+  .fwd-cluster .pwm-group label { color: var(--right); opacity: 0.85; }
+  .fwd-cluster .pwm-group input[type=number]:focus { border-color: var(--right); }
+  .fwd-cluster .btn-pwm-set {
+    color: var(--right);
+    border-color: var(--right);
+  }
+  .fwd-cluster .btn-pwm-set:hover { background: var(--right); color: #fff; }
+
+  /* ── RESET BUTTON ── */
+  .btn-reset {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    font-family: var(--font);
+    font-weight: 600;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: var(--border2); color: var(--text); border-color: var(--text); }
+
   /* ── MAP TAB STYLES ── */
   #map-view { display: none; }
   #captures-view { display: block; }
@@ -908,7 +1090,49 @@
       </select>
     </div>
 
-    <div class="toolbar-group" style="margin-left:auto; display:flex; gap:8px;">
+    <div class="toolbar-group" style="margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+
+      <!-- Forward cluster (violet) — speed first, then delay ms -->
+      <div class="fwd-cluster">
+        <span class="fwd-cluster-label">Forward</span>
+        <div class="pwm-group">
+          <label>Speed</label>
+          <input type="number" id="pwm-input" min="0" max="255" value="130"
+                 oninput="validatePwm(this)" onkeydown="if(event.key==='Enter')setPwm()"/>
+          <span class="pwm-val-display">/ 255</span>
+          <button class="btn-pwm-set" id="btn-pwm-set" onclick="setPwm()">Set</button>
+        </div>
+        <div class="pwm-group">
+          <label>Delay ms</label>
+          <input type="number" id="fwd-input" min="0" max="5000" value="1100"
+                 oninput="validateDelay(this,'btn-fwd-set')" onkeydown="if(event.key==='Enter')setDelay('D','fwd-input','btn-fwd-set','fwd-label')"/>
+          <span class="pwm-val-display" id="fwd-label"></span>
+          <button class="btn-pwm-set" id="btn-fwd-set" onclick="setDelay('D','fwd-input','btn-fwd-set','fwd-label')">Set</button>
+        </div>
+      </div>
+
+      <!-- Reverse cluster (amber) — reverse speed + delay ms -->
+      <div class="rev-cluster">
+        <span class="rev-cluster-label">Reverse</span>
+        <div class="pwm-group">
+          <label>Speed</label>
+          <input type="number" id="rev-input" min="0" max="255" value="255"
+                 oninput="validateRevSpeed(this)" onkeydown="if(event.key==='Enter')setRevSpeed()"/>
+          <span class="pwm-val-display">/ 255</span>
+          <button class="btn-pwm-set" id="btn-rev-set" onclick="setRevSpeed()">Set</button>
+        </div>
+        <div class="pwm-group">
+          <label>Delay ms</label>
+          <input type="number" id="bwd-input" min="0" max="5000" value="600"
+                 oninput="validateDelay(this,'btn-bwd-set')" onkeydown="if(event.key==='Enter')setDelay('B','bwd-input','btn-bwd-set','bwd-label')"/>
+          <span class="pwm-val-display" id="bwd-label"></span>
+          <button class="btn-pwm-set" id="btn-bwd-set" onclick="setDelay('B','bwd-input','btn-bwd-set','bwd-label')">Set</button>
+        </div>
+      </div>
+
+      <!-- Reset to defaults -->
+      <button class="btn-reset" id="btn-reset" onclick="resetDefaults()">↺ Reset</button>
+
       <button class="btn-motor" id="btn-start" onclick="motorStart()">▶ Start</button>
       <button class="btn-motor" id="btn-stop"  onclick="motorStop()">⏹ Stop</button>
     </div>
@@ -1067,9 +1291,22 @@
       if (state.lane === 'all') {
         const left  = data.images.filter(i => i.lane === 'left');
         const right = data.images.filter(i => i.lane === 'right');
-        main.innerHTML =
-          (left.length  ? renderSection('Left Lane',  'left',  left)  : '') +
-          (right.length ? renderSection('Right Lane', 'right', right) : '');
+
+        if (left.length === 0 && right.length === 0) {
+          main.innerHTML = '<p class="status-msg">No captures found.</p>';
+          return;
+        }
+
+        // Side-by-side: left col | right col
+        main.innerHTML = `
+          <div class="lanes-split">
+            <div class="lane-col">
+              ${left.length ? renderSection('Left Lane', 'left', left) : '<p class="status-msg" style="padding:32px 0;">No left captures.</p>'}
+            </div>
+            <div class="lane-col">
+              ${right.length ? renderSection('Right Lane', 'right', right) : '<p class="status-msg" style="padding:32px 0;">No right captures.</p>'}
+            </div>
+          </div>`;
       } else {
         const title = state.lane === 'left' ? 'Left Lane' : 'Right Lane';
         main.innerHTML = renderSection(title, state.lane, data.images);
@@ -1227,6 +1464,133 @@
       alert('Could not connect to server.');
     }
     btn.disabled = false;
+  }
+
+  function validatePwm(input) {
+    const v = parseInt(input.value);
+    const invalid = isNaN(v) || v < 0 || v > 255;
+    input.classList.toggle('invalid', invalid);
+    document.getElementById('btn-pwm-set').disabled = invalid;
+  }
+
+  async function setPwm() {
+    const input = document.getElementById('pwm-input');
+    const v = parseInt(input.value);
+    if (isNaN(v) || v < 0 || v > 255) return;
+    const btn = document.getElementById('btn-pwm-set');
+    btn.disabled = true;
+    btn.textContent = '…';
+    try {
+      const res = await fetch('/api/motor/speed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pwm: v })
+      });
+      if (!res.ok) throw new Error();
+      btn.textContent = '✓';
+      setTimeout(() => { btn.textContent = 'Set'; btn.disabled = false; }, 1500);
+      return;
+    } catch(e) {
+      alert('Could not set speed.');
+    }
+    btn.textContent = 'Set';
+    btn.disabled = false;
+  }
+
+  function validateRevSpeed(input) {
+    const v = parseInt(input.value);
+    const invalid = isNaN(v) || v < 0 || v > 255;
+    input.classList.toggle('invalid', invalid);
+    document.getElementById('btn-rev-set').disabled = invalid;
+  }
+
+  async function setRevSpeed() {
+    const input = document.getElementById('rev-input');
+    const v = parseInt(input.value);
+    if (isNaN(v) || v < 0 || v > 255) return;
+    const btn = document.getElementById('btn-rev-set');
+    btn.disabled = true;
+    btn.textContent = '…';
+    try {
+      const res = await fetch('/api/motor/revspeed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pwm: v })
+      });
+      if (!res.ok) throw new Error();
+      btn.textContent = '✓';
+      setTimeout(() => { btn.textContent = 'Set'; btn.disabled = false; }, 1500);
+      return;
+    } catch(e) {
+      alert('Could not set reverse speed.');
+    }
+    btn.textContent = 'Set';
+    btn.disabled = false;
+  }
+
+  function validateDelay(input, btnId) {
+    const v = parseInt(input.value);
+    const invalid = isNaN(v) || v < 0 || v > 5000;
+    input.classList.toggle('invalid', invalid);
+    document.getElementById(btnId).disabled = invalid;
+  }
+
+  async function setDelay(prefix, inputId, btnId, labelId) {
+    const input = document.getElementById(inputId);
+    const v = parseInt(input.value);
+    if (isNaN(v) || v < 0 || v > 5000) return;
+    const btn = document.getElementById(btnId);
+    btn.disabled = true;
+    btn.textContent = '…';
+    try {
+      const res = await fetch('/api/motor/delay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prefix, value: v })
+      });
+      if (!res.ok) throw new Error();
+      const label = document.getElementById(labelId);
+      label.textContent = `✓ ${v}ms`;
+      setTimeout(() => { label.textContent = ''; }, 2000);
+    } catch(e) {
+      alert('Could not set delay.');
+    }
+    btn.textContent = 'Set';
+    btn.disabled = false;
+  }
+
+  // ── DEFAULTS ──
+  const DEFAULTS = { fwdSpeed: 130, fwdMs: 1100, revSpeed: 255, revMs: 600 };
+
+  async function resetDefaults() {
+    const btn = document.getElementById('btn-reset');
+    btn.disabled = true;
+    btn.textContent = '…';
+
+    // Update all input values visually first
+    document.getElementById('pwm-input').value = DEFAULTS.fwdSpeed;
+    document.getElementById('fwd-input').value = DEFAULTS.fwdMs;
+    document.getElementById('rev-input').value = DEFAULTS.revSpeed;
+    document.getElementById('bwd-input').value = DEFAULTS.revMs;
+    // Clear any invalid states
+    ['pwm-input','fwd-input','rev-input','bwd-input'].forEach(id => {
+      document.getElementById(id).classList.remove('invalid');
+    });
+
+    try {
+      await Promise.all([
+        fetch('/api/motor/speed',    { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ pwm: DEFAULTS.fwdSpeed }) }),
+        fetch('/api/motor/delay',    { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ prefix:'D', value: DEFAULTS.fwdMs }) }),
+        fetch('/api/motor/revspeed', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ pwm: DEFAULTS.revSpeed }) }),
+        fetch('/api/motor/delay',    { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ prefix:'B', value: DEFAULTS.revMs }) }),
+      ]);
+      btn.textContent = '✓ Reset';
+      setTimeout(() => { btn.textContent = '↺ Reset'; btn.disabled = false; }, 1800);
+    } catch(e) {
+      alert('Could not reset defaults.');
+      btn.textContent = '↺ Reset';
+      btn.disabled = false;
+    }
   }
 
 
